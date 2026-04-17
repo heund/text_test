@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeju Font Test</title>
+  <style>
+    @font-face {
+      font-family: "JejuGothicLocal";
+      src: url("./JejuGothic.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: #000;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .frame {
+      display: grid;
+      place-items: center;
+      width: min(100%, 1400px);
+    }
+
+    .sample,
+    .svg-fallback {
+      grid-area: 1 / 1;
+      width: min(100%, 1400px);
+    }
+
+    .sample {
+      display: none;
+      margin: 0;
+      font-family: "JejuGothicLocal", sans-serif;
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      text-align: center;
+    }
+
+    .svg-fallback {
+      display: block;
+      height: auto;
+      max-height: calc(100vh - 48px);
+    }
+
+    .font-ready .sample {
+      display: block;
+    }
+
+    .font-ready .svg-fallback {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="frame">
+      <img class="svg-fallback" src="./fallback.svg" alt="Jeju sample text fallback">
+      <p class="sample">&#xE099;&#xB97C;&#x20;&#xB0A0;&#xC740;&#x20;&#xD560;&#xC544;&#xBC84;&#xC9C0;&#xAC00;&#x20;&#xBC27;&#x20;&#xAC08;&#xB808;&#x20;&#xBC27;&#x20;&#xC7A0;&#xB300;&#x20;&#xC9CA;&#xC5B4;&#xC9C0;&#xACE0;&#x20;&#xBC27;&#x20;&#xAC08;&#xB808;&#x20;&#xAC04;&#x20;&#xBC27;&#xC744;&#x20;&#xAC00;&#xB294;&#xB514;&#x20;&#xD560;&#xBA38;&#xB2C8;&#xAC00;&#xA;&#xC810;&#xC2EC;&#xC744;&#x20;&#xD589;&#x20;&#xAC04;&#x2C;&#x20;&#xC694;&#x20;&#xD558;&#xB974;&#xBC29;&#xC544;&#x20;&#xC810;&#xC2EC;&#xC774;&#xB098;&#x20;&#xBA39;&#xC5C9;&#x20;&#x20;&#xE09E;&#xC368;&#x20;&#xE099;&#xB09C;&#x2C;&#x20;&#xC800;&#x20;&#xC791;&#xBCBD;&#x20;&#xC6B0;&#xD2F0;&#x20;&#xAC00;&#xBCF4;&#xBBFC;&#x20;&#xAC15;&#x20;&#xC6B0;&#xC7A5;&#xA;&#xC50C;&#xC655;&#x20;&#xB194;&#xB450;&#xBBFC;&#x2C;&#x20;&#xADF8;&#xAC70;&#xB97C;&#x20;&#xB098;&#x20;&#xBC27;&#xAC08;&#xB2F9;&#x20;&#xC810;&#xC2EC;&#xBA39;&#xCF04;&#x20;&#xE099;&#xB09C;&#x2E;</p>
+    </div>
+  </main>
+  <script>
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('1em "JejuGothicLocal"').then(function () {
+        document.documentElement.classList.add("font-ready");
+      }).catch(function () {});
+    }
+  </script>
+</body>
+</html>
